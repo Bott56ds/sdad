@@ -1,0 +1,30 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' }
+
+// Dedicated BOTT CLIENT project for Minecraft 26.3.
+def mc = '26.3'
+def fapi = '0.170.0+26.3'
+version = '1.0.0+mc26.3'
+group = 'com.bottmc'
+
+repositories.configureEach { repo ->
+    if (repo instanceof MavenArtifactRepository && repo.url.toString().startsWith('https://repo.maven.apache.org')) {
+        repo.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation "net.fabricmc.fabric-api:fabric-api:${fapi}"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+processResources {
+    inputs.property 'mc', mc
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand('mc': mc, 'version': project.version)
+    }
+    from(zipTree('antileak.zip')) { into 'resourcepacks/antileak' }
+}

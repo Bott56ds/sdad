@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "bottclient",
+  "version": "${version}",
+  "name": "BOTT CLIENT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.bottmc.client.Bott"
+    ]
+  },
+  "mixins": [
+    "bott.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "~${mc}",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "java": ">=25"
+  }
+}
