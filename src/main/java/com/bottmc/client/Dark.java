@@ -41,7 +41,7 @@ public class Dark extends Screen {
         return java.awt.Color.HSBtoRGB((float) hue, (float) Math.min(1, Math.hypot(dx, dy) / 56), 1f) & 0xFFFFFF;
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         int cx = width / 2, cy = height / 2;
         g.fill(cx - 80, cy - 82, cx + 80, cy + 112, 0xF017181D);
         for (int dx = -56; dx < 56; dx += 2)
@@ -49,7 +49,7 @@ public class Dark extends Screen {
                 if (dx * dx + dy * dy <= 56 * 56) g.fill(cx + dx, cy + dy - 4, cx + dx + 2, cy + dy - 2, 0xFF000000 | wheel(dx, dy));
         g.centeredText(font, "Pick a color or type a hex code", cx, cy - 76, text());
         g.fill(cx + 58, cy + 62, cx + 74, cy + 80, text());
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubled) {

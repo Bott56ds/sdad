@@ -59,7 +59,7 @@ public final class Fx {
         if (played != Bott.fxStart) {
             played = Bott.fxStart;
             var sound = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_LEVELUP);
-            c.getSoundManager().play(SimpleSoundInstance.forUI(sound, 0.9f, 1f));
+            c.getSoundManager().play(SimpleSoundInstance.forUI(sound.value(), 0.9f, 1f));
         }
         int w = g.guiWidth(), h = g.guiHeight(), cx = w / 2, cy = h / 3;
         float fade = Math.min(1f, (life - age) / 1000f);

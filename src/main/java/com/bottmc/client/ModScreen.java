@@ -133,13 +133,13 @@ public class ModScreen extends Screen {
         return true;
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX(), my = g.mouseY();
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        int mx = mouseX, my = mouseY;
         if (!editing) Ui.round(g, width / 2 - 165, 4, 330, height - 8, 12, 0xFA0E0F13);
         g.pose().pushMatrix();
         g.pose().translate(0, Math.max(0, 150 - (System.currentTimeMillis() - opened)) / 5f); // slide in
         Ui.prepare(children());
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
         Ui.skin(g, font, children());
         g.pose().popMatrix();
         var title = Ui.t(editing ? "Drag to move, scroll to resize, right-click color, middle-click background" : "BOTT CLIENT modules (right-click one for settings)");

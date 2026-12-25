@@ -177,7 +177,7 @@ public class Mods {
         add("No pumpkin overlay", "Render", null);
         add("No entity shadows", "Performance", null);
         HudElementRegistry.replaceElement(net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.MISC_OVERLAYS,
-                vanilla -> Huds.wrap(vanilla, (g, original) -> { if (!on("No pumpkin overlay")) original.extractRenderState(g); }));
+                vanilla -> Huds.wrap(vanilla, (g, original) -> { if (!on("No pumpkin overlay")) Huds.render(original, g); }));
         add("Low fire", "Combat", null);
         add("Dark mode", "Miscellaneous", null);
         add("OG Donut scoreboard", "Miscellaneous", null);
@@ -214,7 +214,7 @@ public class Mods {
             if (sneak) c.options.keyShift.setDown(true); else if (sneakSet) c.options.keyShift.setDown(false);
             sprintSet = sprint; sneakSet = sneak;
         });
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("bottclient", "mods"), g -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("bottclient", "mods"), (g, delta) -> {
             Minecraft c = Minecraft.getInstance();
             if (c.player == null || c.level == null) return;
             // sampled every frame for a rolling 1-second count

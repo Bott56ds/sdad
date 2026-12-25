@@ -5,11 +5,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import java.util.function.BiConsumer;
 
 public final class Huds {
-    // wraps a vanilla element and keeps forwarding its per-frame update
+    private static DeltaTracker currentDelta;
+    public static void render(HudElement element, GuiGraphicsExtractor g) {
+        if (currentDelta != null) element.extractRenderState(g, currentDelta);
+    }
     public static HudElement wrap(HudElement vanilla, BiConsumer<GuiGraphicsExtractor, HudElement> draw) {
-        return new HudElement() {
-            @Override public void update(DeltaTracker delta) { vanilla.update(delta); }
-            @Override public void extractRenderState(GuiGraphicsExtractor g) { draw.accept(g, vanilla); }
-        };
+        return (g, delta) -> { currentDelta = delta; try { draw.accept(g, vanilla); } finally { currentDelta = null; } };
     }
 }

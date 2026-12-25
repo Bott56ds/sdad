@@ -16,7 +16,7 @@ public class MainMenu extends Screen {
 
     public static void register() {
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
-            ScreenEvents.afterExtract(screen).register((s, g) -> {
+            ScreenEvents.afterExtract(screen).register((s, g, mouseX, mouseY, partialTick) -> {
                 String mark = "\uD83E\uDD16 BOTT CLIENT";
                 g.text(client.font, mark, s.width - client.font.width(mark) - 4, s.height - 11, Hub.accent);
             });
@@ -56,7 +56,7 @@ public class MainMenu extends Screen {
         } catch (Exception e) { e.printStackTrace(); }
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         g.fill(0, 0, width, height, 0x90080A12);
         winter(g);
         g.pose().pushMatrix();
@@ -65,7 +65,7 @@ public class MainMenu extends Screen {
         g.centeredText(font, "BOTT CLIENT", 0, 0, 0xFFFFFFFF);
         g.pose().popMatrix();
         g.fill(width / 2 - 30, height / 2 - 40, width / 2 + 30, height / 2 - 38, Hub.accent);
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
         for (Button b : cards) {
             round(g, b.getX(), b.getY(), b.getWidth(), 20, b.isHovered() ? Hub.accent : 0xC0181A22);
             g.centeredText(font, b.getMessage().getString(), b.getX() + b.getWidth() / 2, b.getY() + 6, 0xFFFFFFFF);

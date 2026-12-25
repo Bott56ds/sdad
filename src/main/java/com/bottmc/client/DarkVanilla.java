@@ -32,7 +32,7 @@ public final class DarkVanilla {
 
     public static void register() {
         HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, vanilla -> Huds.wrap(vanilla, (g, original) -> {
-            original.extractRenderState(g);
+            Huds.render(original, g);
             Minecraft c = Minecraft.getInstance();
             if (!(Dark.on() || Hub.hotbarOn) || c.player == null || c.player.isSpectator()) return;
             var inv = c.player.getInventory();
@@ -51,7 +51,7 @@ public final class DarkVanilla {
         }));
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (screen instanceof net.minecraft.client.gui.screens.PauseScreen)
-                ScreenEvents.afterExtract(screen).register((s, g) -> {
+                ScreenEvents.afterExtract(screen).register((s, g, mouseX, mouseY, partialTick) -> {
                     if (!Hub.menuOn) return;
                     for (var wd : net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(s)) {
                         if (!(wd instanceof net.minecraft.client.gui.components.AbstractButton)) continue;

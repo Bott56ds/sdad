@@ -203,7 +203,7 @@ public class Bott implements ClientModInitializer {
             g.pose().translate(ax + board[1], ay + board[2]);
             g.pose().scale(s, s);
             g.pose().translate(-ax, -ay);
-            if (!Mods.on("OG Donut scoreboard") || !DonutBoard.draw(g)) original.extractRenderState(g);
+            if (!Mods.on("OG Donut scoreboard") || !DonutBoard.draw(g)) Huds.render(original, g);
             g.pose().popMatrix();
         }));
         try {
@@ -221,7 +221,7 @@ public class Bott implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(c -> { if (item != null && endAt > 0 && System.currentTimeMillis() >= endAt) finish(); });
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.replaceElement(
                 net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CROSSHAIR, vanilla -> Huds.wrap(vanilla, (g, original) -> {
-            if (cross[8] == 0) original.extractRenderState(g);
+            if (cross[8] == 0) Huds.render(original, g);
             else if (Minecraft.getInstance().options.getCameraType().isFirstPerson()) drawCross(g, g.guiWidth() / 2, g.guiHeight() / 2);
         }));
         Mods.init();
@@ -230,7 +230,7 @@ public class Bott implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(c -> { while (key.consumeClick()) c.gui.setScreen(new Hub()); });
         ClientReceiveMessageEvents.ALLOW_GAME.register((msg, overlay) -> { chat(msg.getString()); return true; });
         ClientReceiveMessageEvents.GAME.register((msg, overlay) -> chat(msg.getString()));
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("bottclient", "hud"), g -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("bottclient", "hud"), (g, delta) -> {
             Minecraft c = Minecraft.getInstance();
             if (c.player == null) return;
             List<String> lines = new ArrayList<>();

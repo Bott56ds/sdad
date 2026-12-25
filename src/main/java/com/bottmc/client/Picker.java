@@ -51,10 +51,10 @@ public class Picker extends Screen {
         }
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         g.fill(gridX() - 6, 6, gridX() + cols() * 20 + 6, height - 4, 0xE0101014);
         Ui.prepare(children());
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
         Ui.skin(g, font, children());
         g.centeredText(font, sizeMode ? "Pick an item to resize (blocks are hidden)" : "Pick the item to auction", width / 2, 10, 0xFF2FE6D0);
         List<Item> list = found();
@@ -62,7 +62,7 @@ public class Picker extends Screen {
         String hover = null;
         for (int n = scroll * cols(); n < Math.min(list.size(), (scroll + rows()) * cols()); n++) {
             int x = gridX() + (n % cols()) * 20, y = 46 + (n / cols() - scroll) * 20;
-            boolean over = g.mouseX() >= x && g.mouseX() < x + 20 && g.mouseY() >= y && g.mouseY() < y + 20;
+            boolean over = mouseX >= x && mouseX < x + 20 && mouseY >= y && mouseY < y + 20;
             g.fill(x + 1, y + 1, x + 19, y + 19, list.get(n) == chosen ? 0xFF2FE6D0 : over ? 0xFF44454F : 0xFF25262E);
             g.item(new ItemStack(list.get(n)), x + 2, y + 2);
             if (over) hover = name(list.get(n));

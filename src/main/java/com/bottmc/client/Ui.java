@@ -1,6 +1,6 @@
 package com.bottmc.client;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
@@ -12,7 +12,7 @@ public final class Ui {
     public static Component t(String s) { return Component.literal(s).withStyle(st -> st.withFont(FONT)); }
 
     public static void icon(GuiGraphicsExtractor g, String name, int x, int y, int size) {
-        g.blit(GuiPipeline.TEXTURED, Identifier.fromNamespaceAndPath("bottclient", "textures/ui/" + name + ".png"), x, y, 0, 0, size, size, size, size);
+        g.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("bottclient", "textures/ui/" + name + ".png"), x, y, 0, 0, size, size, size, size);
     }
 
     public static void round(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {

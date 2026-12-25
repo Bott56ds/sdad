@@ -161,8 +161,8 @@ public class Menu extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX(), my = g.mouseY();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        int mx = mouseX, my = mouseY;
         int left = (int) (width / zoom()) / 2 - 160, top = (int) (height / zoom()) / 2 - 100;
         g.pose().pushMatrix();
         g.pose().scale(zoom(), zoom());
@@ -172,7 +172,7 @@ public class Menu extends Screen {
         for (var child : children()) // soft boxes behind the text fields
             if (child instanceof EditBox box) Ui.round(g, box.getX() - 5, box.getY() - 6, box.getWidth() + 5, 20, 0xF023252F);
         Ui.prepare(children());
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
         Ui.skin(g, font, children());
         String user = minecraft.getUser().getName();
         g.fill(left + 4, top + 176, left + 88, top + 198, 0xFF101014);

@@ -105,8 +105,8 @@ public class Hub extends Screen {
         areas.add(new Area(x, y, w, 16, run));
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX(), mouseY = g.mouseY();
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        
         areas.clear();
         float k = zoom();
         int mx = (int) (mouseX / k), my = (int) (mouseY / k), x = left(), y = top();
@@ -219,7 +219,7 @@ public class Hub extends Screen {
         Ui.icon(g, "search", x + 300, y + 13, 8);
         small(g, query.isEmpty() ? "Search" : query + "_", x + 312, y + 13, 0.8f, query.isEmpty() ? 0xFF6B7680 : 0xFFFFFFFF);
         g.pose().popMatrix();
-        super.extractRenderState(g);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
     private int second() { // gradient partner of the accent colour
@@ -295,7 +295,7 @@ public class Hub extends Screen {
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubled) {
         double mx = e.x() / zoom(), my = e.y() / zoom();
         for (Area a : areas) if (mx >= a.x && mx < a.x + a.w && my >= a.y && my < a.y + a.h) {
-            minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.6f, 0.5f));
+            minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.6f, 0.5f));
             a.run.run();
             return true;
         }
