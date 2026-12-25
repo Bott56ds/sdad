@@ -66,7 +66,7 @@ public final class DarkVanilla {
                 });
             if (!(screen instanceof AbstractContainerScreen<?>)) return;
             // after the panel texture, before the items, so items stay bright
-            ScreenEvents.afterBackground(screen).register((Screen s, GuiGraphicsExtractor g) -> {
+            ScreenEvents.afterBackground(screen).register((Screen s, GuiGraphicsExtractor g, int mouseX, int mouseY, float tickProgress) -> {
                 if (!(Dark.on() || Hub.invOn)) return;
                 try {
                     int x = field(s, "leftPos"), y = field(s, "topPos"), pw = field(s, "imageWidth"), ph = field(s, "imageHeight");
